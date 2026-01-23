@@ -1,9 +1,8 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+Article.destroy_all
+puts "Creating articles..."
+
+Article.create!(title: "Rails Basics", content: "Intro to Rails", published: true, views: 10)
+Article.create!(title: "Scopes in Rails", content: "How scopes work", published: true, views: 25)
+Article.create!(title: "Draft Article", content: "Not ready yet", published: false, views: 0)
+
+puts "Done!"
