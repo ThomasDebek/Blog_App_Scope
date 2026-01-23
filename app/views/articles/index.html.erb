@@ -1,19 +1,85 @@
-<h1>Articles</h1>
+<div class="max-w-6xl mx-auto px-4 py-10">
 
-<div>
-  <%= link_to "All", articles_path %> |
-  <%= link_to "Published", articles_path(filter: "published") %> |
-  <%= link_to "Drafts", articles_path(filter: "drafts") %> |
-  <%= link_to "Popular", articles_path(filter: "popular") %>
-</div>
+  <!-- HEADER -->
+  <div class="flex items-center justify-between mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Articles</h1>
 
-<hr>
-
-<% @articles.each do |article| %>
-  <div style="border:1px solid gray; padding:10px; margin:10px;">
-    <h2><%= article.title %></h2>
-    <p><%= article.content %></p>
-    <p>Views: <%= article.views %></p>
-    <p>Status: <%= article.published ? "Published" : "Draft" %></p>
+    <%= link_to "New Article",
+                new_article_path,
+                class: "rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow hover:bg-indigo-700 transition"
+    %>
   </div>
-<% end %>
+
+  <!-- FILTER BUTTONS -->
+  <div class="flex flex-wrap gap-3 mb-8">
+    <%= link_to "All", articles_path,
+                class: "rounded-full bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200 transition"
+    %>
+
+    <%= link_to "Published", articles_path(filter: "published"),
+                class: "rounded-full bg-green-100 px-4 py-2 text-sm font-medium text-green-800 hover:bg-green-200 transition"
+    %>
+
+    <%= link_to "Drafts", articles_path(filter: "drafts"),
+                class: "rounded-full bg-yellow-100 px-4 py-2 text-sm font-medium text-yellow-800 hover:bg-yellow-200 transition"
+    %>
+
+    <%= link_to "Popular", articles_path(filter: "popular"),
+                class: "rounded-full bg-blue-100 px-4 py-2 text-sm font-medium text-blue-800 hover:bg-blue-200 transition"
+    %>
+  </div>
+
+  <!-- ARTICLES GRID -->
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <% @articles.each do |article| %>
+      <div class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-200 hover:shadow-md transition">
+
+        <!-- TITLE + STATUS -->
+        <div class="flex items-start justify-between mb-3">
+          <h2 class="text-lg font-semibold text-gray-900">
+            <%= article.title %>
+          </h2>
+
+          <span class="
+            inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold
+            <%= article.published ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' %>
+          ">
+            <%= article.published ? "Published" : "Draft" %>
+          </span>
+        </div>
+
+        <!-- CONTENT -->
+        <p class="text-sm text-gray-600 mb-4 line-clamp-3">
+          <%= article.content %>
+        </p>
+
+        <!-- STATS -->
+        <p class="text-xs text-gray-400 mb-4">
+          Views: <span class="font-medium text-gray-700"><%= article.views %></span>
+        </p>
+
+        <!-- ACTIONS -->
+        <div class="flex items-center gap-4 text-sm font-medium">
+          <%= link_to "Show",
+                      article,
+                      class: "text-blue-600 hover:text-blue-800 transition"
+          %>
+
+          <%= link_to "Edit",
+                      edit_article_path(article),
+                      class: "text-indigo-600 hover:text-indigo-800 transition"
+          %>
+
+          <%= button_to "Delete",
+                        article,
+                        method: :delete,
+                        data: { confirm: "Are you sure?" },
+                        class: "text-red-600 hover:text-red-800 transition bg-transparent p-0"
+          %>
+        </div>
+
+      </div>
+    <% end %>
+  </div>
+
+</div>
