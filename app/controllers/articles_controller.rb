@@ -1,5 +1,5 @@
 class ArticlesController < ApplicationController
-  before_action :set_article, only: [:show, :edit, :update, :destroy]
+  before_action :set_article, only: [:show, :edit, :update, :destroy, :toggle_publish]
   def index
     @articles =
       case params[:filter]
@@ -8,6 +8,12 @@ class ArticlesController < ApplicationController
       when "popular" then Article.popular
       else Article.recent
       end
+  end
+
+
+  def toggle_publish
+    @article.update(published: !@article.published)
+    redirect_to articles_path, notice: "Article status updated"
   end
 
   def show
