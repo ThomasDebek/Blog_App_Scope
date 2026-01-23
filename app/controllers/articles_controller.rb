@@ -1,5 +1,11 @@
 class ArticlesController < ApplicationController
   def index
-    @articles = Article.all
+    @articles =
+      case params[:filter]
+      when "published" then Article.published
+      when "draft" then Article.draft
+      when "popular" then Article.popular
+      else Article.recent
+      end
   end
 end
